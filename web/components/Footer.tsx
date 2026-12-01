@@ -8,6 +8,12 @@ export function Footer() {
         <div>
           <p className="font-display text-paper">{SITE.name}</p>
           <p className="mt-2">Hecho con Next.js, Tailwind CSS y mucha paciencia.</p>
+          <p className="mt-2">
+            © 2026{" "}
+            <a href="https://nandomunoz.com/" className="hover:text-lime">
+              Nando Muñoz
+            </a>
+          </p>
         </div>
         <ul className="space-y-2">
           <li><Link href="/plan/" className="hover:text-lime">Plan completo</Link></li>
