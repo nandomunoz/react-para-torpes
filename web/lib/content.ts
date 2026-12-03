@@ -23,9 +23,15 @@ export type Lesson = {
   body: string;
 };
 
+// gray-matter evalúa el front matter `---js`/`---javascript` con eval: solo aceptamos YAML.
+const noEval = () => {
+  throw new Error("Front matter JavaScript no permitido");
+};
+const MATTER_OPTIONS = { engines: { js: noEval, javascript: noEval } };
+
 function readLesson(file: string): Lesson {
   const raw = fs.readFileSync(file, "utf8");
-  const { data, content } = matter(raw);
+  const { data, content } = matter(raw, MATTER_OPTIONS);
   return {
     slug: path.basename(file, ".mdx"),
     week: Number(data.week),
