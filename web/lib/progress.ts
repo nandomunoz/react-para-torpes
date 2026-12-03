@@ -14,12 +14,28 @@ const listeners = new Set<() => void>();
 let cachedRaw: string | null = null;
 let cachedValue: Progress = EMPTY;
 
+function parse(raw: string): Progress {
+  const data: unknown = JSON.parse(raw);
+  if (!data || typeof data !== "object") return EMPTY;
+  const { done, exercises } = data as Record<string, unknown>;
+  const safeExercises: Record<string, number[]> = {};
+  if (exercises && typeof exercises === "object" && !Array.isArray(exercises)) {
+    for (const [slug, list] of Object.entries(exercises)) {
+      if (Array.isArray(list)) safeExercises[slug] = list.filter((x): x is number => Number.isInteger(x));
+    }
+  }
+  return {
+    done: Array.isArray(done) ? done.filter((s): s is string => typeof s === "string") : [],
+    exercises: safeExercises,
+  };
+}
+
 function read(): Progress {
   try {
     const raw = window.localStorage.getItem(KEY);
     if (raw === cachedRaw) return cachedValue;
     cachedRaw = raw;
-    cachedValue = raw ? { ...EMPTY, ...(JSON.parse(raw) as Partial<Progress>) } : EMPTY;
+    cachedValue = raw ? parse(raw) : EMPTY;
     return cachedValue;
   } catch {
     return EMPTY;
