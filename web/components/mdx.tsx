@@ -14,6 +14,8 @@ function Pre({ children }: { children?: ReactNode }) {
   return <CodeBlock code={code} lang={lang} />;
 }
 
+const SAFE_HREF = /^(https?:|mailto:|\/|#|\.{0,2}\/)/i;
+
 export const mdxComponents = {
   h2: (p: ComponentProps<"h2">) => (
     <h2 className="mt-12 mb-4 border-t border-line pt-8 font-display text-2xl text-paper" {...p} />
@@ -26,12 +28,14 @@ export const mdxComponents = {
   blockquote: (p: ComponentProps<"blockquote">) => (
     <blockquote className="my-6 border-l-4 border-sun pl-4 text-paper/80 italic" {...p} />
   ),
-  a: ({ href = "#", ...p }: ComponentProps<"a">) =>
-    href.startsWith("/") ? (
-      <Link href={href} className="text-lime underline underline-offset-4" {...p} />
-    ) : (
-      <a href={href} className="text-lime underline underline-offset-4" target="_blank" rel="noopener noreferrer" {...p} />
-    ),
+  a: ({ href = "#", ...p }: ComponentProps<"a">) => {
+    // Solo http(s), mailto y rutas relativas/anclas: nada de javascript:, data:, etc.
+    if (!SAFE_HREF.test(href.trim())) href = "#";
+    if (href.startsWith("/") && !href.startsWith("//"))
+      return <Link href={href} className="text-lime underline underline-offset-4" {...p} />;
+    if (href.startsWith("#") || href.startsWith(".")) return <a href={href} className="text-lime underline underline-offset-4" {...p} />;
+    return <a href={href} className="text-lime underline underline-offset-4" {...p} target="_blank" rel="noopener noreferrer" />;
+  },
   code: (p: ComponentProps<"code">) => (
     <code className="rounded bg-panel px-1.5 py-0.5 font-mono text-[0.9em] text-sun" {...p} />
   ),
