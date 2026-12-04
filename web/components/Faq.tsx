@@ -21,7 +21,7 @@ const QUESTIONS = [
   },
   {
     q: "¿Es gratis?",
-    a: "Sí, completamente. Es código abierto bajo licencia MIT: puedes usarlo, copiarlo y mejorarlo en GitHub.",
+    a: "Sí, completamente. El código es abierto, con licencia MIT: puedes usarlo, copiarlo y mejorarlo en GitHub. El texto de las lecciones tiene licencia CC BY-NC-SA 4.0: puedes compartirlo y adaptarlo citando la fuente, sin fines comerciales.",
   },
 ];
 

@@ -9,7 +9,8 @@
   <img alt="Next.js 16" src="https://img.shields.io/badge/Next.js-16-ffffff?labelColor=0b0b0b" />
   <img alt="Tailwind CSS 4" src="https://img.shields.io/badge/Tailwind-4-38bdf8?labelColor=0b0b0b" />
   <img alt="pnpm" src="https://img.shields.io/badge/pnpm-workspace-f69220?labelColor=0b0b0b" />
-  <a href="LICENSE"><img alt="Licencia MIT" src="https://img.shields.io/badge/licencia-MIT-c6f51c?labelColor=0b0b0b" /></a>
+  <a href="LICENSE"><img alt="Código: licencia MIT" src="https://img.shields.io/badge/código-MIT-c6f51c?labelColor=0b0b0b" /></a>
+  <a href="LICENSE-CONTENT.md"><img alt="Lecciones: licencia CC BY-NC-SA 4.0" src="https://img.shields.io/badge/lecciones-CC%20BY--NC--SA%204.0-c6f51c?labelColor=0b0b0b" /></a>
 </p>
 
 <p align="center">
@@ -105,4 +106,5 @@ Las correcciones de contenido, los ejemplos nuevos y las mejoras del sitio son b
 
 ## Licencia
 
-[MIT](LICENSE)
+- **Código** (`web/`, `examples/`, scripts y los fragmentos de código de las lecciones): [MIT](LICENSE).
+- **Texto de las lecciones** (`content/`): [CC BY-NC-SA 4.0](LICENSE-CONTENT.md). Puedes compartirlo y adaptarlo citando la fuente, sin fines comerciales y con la misma licencia.

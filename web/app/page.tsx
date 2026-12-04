@@ -60,7 +60,7 @@ export default function Home() {
               <ContinueButton lessons={items} className={`${btnPrimary} text-lg`} />
               <Link href="/plan/" className={btnGhost}>Ver el plan</Link>
             </div>
-            <p className="mt-4 text-sm text-muted">Sin registro · sin tarjeta · código abierto (MIT)</p>
+            <p className="mt-4 text-sm text-muted">Sin registro · sin tarjeta · código abierto</p>
           </div>
           <div className="animate-fade-up [animation-delay:260ms]">
             <PlaygroundClient code={HERO_CODE} css={cssBase} title="Tu primer componente" height={300} />
