@@ -18,7 +18,8 @@ export function Footer() {
         <ul className="space-y-2">
           <li><Link href="/plan/" className="hover:text-lime">Plan completo</Link></li>
           <li><a href={SITE.repo} className="hover:text-lime" target="_blank" rel="noopener noreferrer">Código en GitHub</a></li>
-          <li><a href={`${SITE.repo}/blob/main/LICENSE`} className="hover:text-lime" target="_blank" rel="noopener noreferrer">Licencia MIT</a></li>
+          <li><a href={`${SITE.repo}/blob/main/LICENSE`} className="hover:text-lime" target="_blank" rel="noopener noreferrer">Código: licencia MIT</a></li>
+          <li><a href={`${SITE.repo}/blob/main/LICENSE-CONTENT.md`} className="hover:text-lime" target="_blank" rel="noopener noreferrer">Lecciones: CC BY-NC-SA 4.0</a></li>
         </ul>
         <p>
           Sin cookies ni analítica. Tu progreso se guarda solo en tu navegador (localStorage) y nunca sale de
