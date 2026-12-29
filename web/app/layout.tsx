@@ -8,7 +8,12 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: { default: `${SITE.name} · ${SITE.tagline}`, template: `%s · ${SITE.name}` },
   description: SITE.description,
-  openGraph: { title: SITE.name, description: SITE.description, type: "website", locale: "es_ES" },
+  openGraph: {
+    title: SITE.name,
+    description: SITE.description,
+    type: "website",
+    locale: "es_ES",
+  },
 };
 
 export const viewport: Viewport = { themeColor: "#0b0b0b", colorScheme: "dark" };
@@ -26,6 +31,14 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Header />
         <div id="contenido">{children}</div>
         <Footer />
+        {/* Cloudflare Web Analytics: cuenta visitas sin cookies; solo en la web publicada. El token es público. */}
+        {process.env.NODE_ENV === "production" && (
+          <script
+            type="module"
+            src="https://static.cloudflareinsights.com/beacon.min.js"
+            data-cf-beacon='{"token": "55fcee8c36a04be1a109143abdf4fd49"}'
+          />
+        )}
       </body>
     </html>
   );
