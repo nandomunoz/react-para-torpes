@@ -16,14 +16,53 @@ export function Footer() {
           </p>
         </div>
         <ul className="space-y-2">
-          <li><Link href="/plan/" className="hover:text-lime">Plan completo</Link></li>
-          <li><a href={SITE.repo} className="hover:text-lime" target="_blank" rel="noopener noreferrer">Código en GitHub</a></li>
-          <li><a href={`${SITE.repo}/blob/main/LICENSE`} className="hover:text-lime" target="_blank" rel="noopener noreferrer">Código: licencia MIT</a></li>
-          <li><a href={`${SITE.repo}/blob/main/LICENSE-CONTENT.md`} className="hover:text-lime" target="_blank" rel="noopener noreferrer">Lecciones: CC BY-NC-SA 4.0</a></li>
+          <li>
+            <Link href="/plan/" className="hover:text-lime">
+              Plan completo
+            </Link>
+          </li>
+          <li>
+            <a
+              href={SITE.repo}
+              className="hover:text-lime"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Código en GitHub
+            </a>
+          </li>
+          <li>
+            <a
+              href={`${SITE.repo}/blob/main/LICENSE`}
+              className="hover:text-lime"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Código: licencia MIT
+            </a>
+          </li>
+          <li>
+            <a
+              href={`${SITE.repo}/blob/main/LICENSE-CONTENT.md`}
+              className="hover:text-lime"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Lecciones: CC BY-NC-SA 4.0
+            </a>
+          </li>
         </ul>
         <p>
-          Sin cookies ni analítica. Tu progreso se guarda solo en tu navegador (localStorage) y nunca sale de
-          tu equipo.
+          Sin cookies propias. Las visitas se cuentan con Cloudflare Web Analytics, sin
+          cookies. El editor en vivo es de CodeSandbox y solo se carga si lo abres. Tu
+          progreso se guarda solo en tu navegador (localStorage) y nunca sale de tu
+          equipo.{" "}
+          <a
+            href="https://nandomunoz.com/privacidad/"
+            className="underline hover:text-lime"
+          >
+            Privacidad
+          </a>
         </p>
       </div>
     </footer>
